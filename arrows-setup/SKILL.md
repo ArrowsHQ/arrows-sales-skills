@@ -61,7 +61,7 @@ Check sources by trying them: CRM, call recorder, email, calendar, then chat and
 - **Calls:** summaries that come back in a list are free to use (often 20 at once); fetch full transcripts for at most 3 (best-deal calls first).
 - **Email:** up to 25 sent threads, reading only what you need.
 - **Best deals:** full threads for at most 2.
-- **Leaders:** per-rep totals (deal count, conversion, time in stage), plus full notes on one deal per rep.
+- **Leaders:** team totals (deal count, conversion, time in stage), plus full notes on one deal per rep.
 
 If a source is bigger, sample the most recent records and say so ("read 200 of about 1,400 deals").
 
@@ -119,7 +119,7 @@ Decide during the scan. Signals, strongest first:
 - **Calendar:** recurring 1:1s, pipeline or forecast reviews, team standups.
 - **Email and chat:** deal reviews, coaching, reps forwarding threads to them.
 
-**Leaders and both:** also read the team's deals by owner. Conversion and time in stage per rep, handoffs (SDR to AE, AE to CS), how each rep's pipeline and activity differ, what the top performer does that others don't, where the team's process breaks down.
+**Leaders and both:** also read the team's deals by owner. Conversion and time in stage for the team, handoffs (SDR to AE, AE to CS), what the team's best deals got that the others didn't, where the team's process breaks down.
 
 If the signals conflict or there's nothing to go on, don't stop to ask. Put the question in Step 3, and if they turn out to lead a team, read the team's deals before building the files.
 
@@ -172,7 +172,7 @@ Looks like you lead a team of [N] ([names]) and carry a few deals yourself.
 • [X] open deals across the team; average $[X], about [Y] weeks to close.
 • Your real process: [stage → stage → stage]. Most deals stall at [stage], usually because [reason].
 • You qualify with [methodology]; [what reps capture vs. what's usually missing].
-• On [best deal], [rep] [2–3 specific moves]. [Top rep] does [habit] that the rest of the team doesn't, and it shows in [metric].
+• On [best deal], [rep] [2–3 specific moves]. The team's best deals get [habit] that the rest don't, and it shows in [metric].
 • You win against [competitor] when [reason] and lose when [reason].
 • Pattern: [non-obvious team insight].
 

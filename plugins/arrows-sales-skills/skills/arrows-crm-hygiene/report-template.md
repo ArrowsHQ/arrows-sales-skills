@@ -228,9 +228,9 @@ if (team) {
     const extra = detailBox(r.detail);
     return lines.length || extra ? `<div class="detail">${lines.length ? `<ul>${lines.join("")}</ul>` : ""}${extra ? extra.replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : "";
   };
-  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">How each rep keeps the CRM</span><span class="hint">Lowest score first · open a rep for their deals</span></div>`;
-  h += list(D.reps).map(r => item(`<span class="mark dot ${band(r.score)}"></span>`,
-    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.deals} deals</div></div><div>${scoreTag(r.score)}<span class="sub2" style="margin-left:6px">${esc(r.gap)}</span>${bar(r.score)}</div></div>`,
+  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep: deals to fix</span><span class="hint">Open a rep for their deals</span></div>`;
+  h += list(D.reps).map(r => item(`<span class="mark dot"></span>`,
+    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.deals} deals</div></div><div><span class="sub2">${esc(r.gap)}</span></div></div>`,
     "", null, repBox(r))).join("");
   h += `</section>`;
 }

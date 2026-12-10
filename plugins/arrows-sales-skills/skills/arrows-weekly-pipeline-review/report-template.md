@@ -212,8 +212,8 @@ if (team) {
     const extra = detailBox(r.detail);
     return lines.length || extra ? `<div class="detail">${lines.length ? `<ul class="dl">${lines.join("")}</ul>` : ""}${extra ? extra.replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : "";
   };
-  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep</span><span class="hint">Most value at risk first · open a rep for their deals</span></div>`;
-  h += list(D.reps).map(r => item(`<span class="mark dot ${r.atRiskCount ? "r" : "g"}"></span>`,
+  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep</span><span class="hint">Open a rep for their deals</span></div>`;
+  h += list(D.reps).map(r => item(`<span class="mark dot"></span>`,
     `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.open} open · ${money(r.value)}${r.closing ? ` · ${r.closing} closing` : ""}</div></div><div><span class="sub2">${esc(r.ask)}</span>${r.atRiskCount ? `<span class="tag r">${r.atRiskCount} at risk · ${money(r.atRiskValue)}</span>` : `<span class="tag g">On track</span>`}<div class="minibar"><span class="g-fill" style="width:${pct(r.value - r.atRiskValue, r.value)}%"></span><span class="r-fill" style="width:${pct(r.atRiskValue, r.value)}%"></span></div></div></div>`,
     "", null, repBox(r))).join("");
   h += `</section>`;

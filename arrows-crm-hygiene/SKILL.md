@@ -10,7 +10,7 @@ Learns how the person's CRM and pipeline really work, saves that as a guide, and
 |---|---|
 | `arrows-crm-guide.md` | Built on the first run and saved to the project: the stages and how deals really move between them, where they stall, which fields to update after each call or milestone, what each stage needs, and which fields go unused. Every Sales Skill can read it, so follow-ups and deal updates touch the right fields |
 | Hygiene score | Every run: a score for each category below, with counts, and one overall score |
-| Worst deals | The deals with the most problems (and, for sales leaders, each rep's score and most common gap) |
+| Worst deals | The deals with the most problems (and, for sales leaders, each rep's deals to fix and the gap that shows up most on them) |
 | Updates I can make | A ready-to-apply list in small sets, each named for what it fixes. Every update shows its evidence ("Competitor: [Competitor], mentioned on the [date] call") |
 
 | Category | What fails |
@@ -139,7 +139,7 @@ For each category: deals that pass ÷ deals checked, as a whole number out of 10
 - **Duplicates:** company and contact records with no duplicate ÷ records checked.
 - **Fill from calls and email:** deals with nothing left to fill ÷ deals with calls or email in the last 30 days. A low score here means the fixes below have a lot to add.
 
-Overall: the average of the category scores. A category you couldn't check (no call recorder, for example) shows "not checked" and stays out of the average; say why. **By rep (leaders):** the same categories on each rep's deals (leave out Duplicates), averaged, plus the gap that shows up most on their deals. Rep scores use their open deals plus loss reasons on their recent losses. Open deals with no owner get their own row; a closed-lost deal with no owner goes under Decisions instead.
+Overall: the average of the category scores. A category you couldn't check (no call recorder, for example) shows "not checked" and stays out of the average; say why. **By rep (leaders):** the scores measure the team's CRM; a rep's row is their to-do list. For each rep, give how many deals they own, the gap that shows up most on those deals, and the deals to fix. Open deals with no owner get their own row; a closed-lost deal with no owner goes under Decisions instead.
 
 If a score is low mostly because of one rule in the guide ("2+ contacts from [Stage]" fails [N] deals), say so in one line in the category's detail, with what the score would be without it. Don't ask about it in the chat (every chat message carries one ask); they can say "Refresh my CRM guide" to change it. The person may have set it on purpose.
 
@@ -163,7 +163,7 @@ Show it as an artifact. If artifacts aren't available, save the filled template 
 | `categories` | One per category, in the order of the table at the top: `name`, `score` (0–100, or `null` if not checked), `passing` ("29 of 41", "112 of 144 filled"), `note` (the main reason, or why it wasn't checked), optional `detail` (list of short dated facts, or the one rule driving the score and the offer to relax it) | note 12 words |
 | `fixes` | Every ready update, highest-value first (the page shows the top 8, or the top 6 team-wide, and groups the rest by rep): `deal` (company name) and `owner` (the bold line), `change` (what changes, in plain words a sales leader would use: "Add [Name] (co-founder) to the deal", "Set the close date to Nov 15", not field names or "link"), `evidence` (why: source and date, short quote), `steps` (always: 2–3 numbered steps, e.g. "Say 'go ahead' in the chat and I'll make this change", "Or in the CRM: open [Deal] and [change]"), optional `context` (one line, why now) | change 12 words, evidence 14 words |
 | `worst` | Every deal with 3+ issues, worst first (the page shows the top 8, or 6 team-wide): `deal`, `owner`, `stage`, `issues` (2–4 short tags like "no next step", "close date Aug 25"), optional `detail` | 4 words per tag |
-| `reps` | Leaders only, lowest score first: `name`, `deals`, `score`, `gap` (most common gap with a count), optional `detail`. Opening a rep shows their fixes, worst deals and Needs you items, matched by `owner`, so use the same name in every list. Leave empty for reps. Deals with no owner get their own row | gap 12 words |
+| `reps` | Leaders only, in alphabetical order: `name`, `deals`, `gap` (most common gap with a count), optional `detail`. Opening a rep shows their fixes, worst deals and Needs you items, matched by `owner`, so use the same name in every list. Leave empty for reps. Deals with no owner get their own row | gap 12 words |
 | `needsYou` | Decisions nobody can infer, grouped by owner where it helps: `deal` (one or several), `owner`, `ask` | ask 14 words |
 | `duplicates` | `records` (what's duplicated), `rule` ("same domain", "same email", "name match only"), `keep` (which to keep) | 12 words |
 | `alsoNoticed` | At most 3 lines: talked to but not in the CRM, lost but still talking, open deals in a retired pipeline | 20 words each |
@@ -479,9 +479,9 @@ if (team) {
     const extra = detailBox(r.detail);
     return lines.length || extra ? `<div class="detail">${lines.length ? `<ul>${lines.join("")}</ul>` : ""}${extra ? extra.replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : "";
   };
-  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">How each rep keeps the CRM</span><span class="hint">Lowest score first · open a rep for their deals</span></div>`;
-  h += list(D.reps).map(r => item(`<span class="mark dot ${band(r.score)}"></span>`,
-    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.deals} deals</div></div><div>${scoreTag(r.score)}<span class="sub2" style="margin-left:6px">${esc(r.gap)}</span>${bar(r.score)}</div></div>`,
+  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep: deals to fix</span><span class="hint">Open a rep for their deals</span></div>`;
+  h += list(D.reps).map(r => item(`<span class="mark dot"></span>`,
+    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.deals} deals</div></div><div><span class="sub2">${esc(r.gap)}</span></div></div>`,
     "", null, repBox(r))).join("");
   h += `</section>`;
 }

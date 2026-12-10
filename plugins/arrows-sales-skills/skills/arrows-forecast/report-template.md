@@ -231,7 +231,7 @@ if (team) {
     return lines.length || extra ? `<div class="detail">${lines.length ? `<ul class="dl">${lines.join("")}</ul>` : ""}${extra ? extra.replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : "";
   };
   h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep</span><span class="hint">Each rep's deals, CRM vs. evidence, and the question for their 1:1 · open a rep for their deals</span></div>`;
-  h += list(D.reps).map(r => item(`<span class="mark dot ${r.objValue < r.crmValue ? "y" : "g"}"></span>`,
+  h += list(D.reps).map(r => item(`<span class="mark dot"></span>`,
       `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.dealCount} deals · CRM ${money(r.crmValue)} · evidence ${money(r.objValue)}</div></div><div><span class="sub2">${esc(r.ask)}</span></div></div>`,
       "", repBox(r))).join("");
   h += `</section>`;

@@ -1,6 +1,6 @@
 ---
 name: arrows-process-gaps-report
-description: "Arrows process gaps report: finds what's falling through the cracks in your pipeline, measured against your own sales process. Part 1 is what should be happening and isn't: promised follow-ups that never went out, deals quiet 14+ days with money at stake, missing next steps, single-threaded deals, no economic buyer, stale close dates and stages, calls never logged in the CRM. Part 2 is the habits your best deals (or top rep) have that the rest don't. Gives $ at risk, an at-risk list with one line of why, and the 3–5 moves to make this week, with a by-rep view for leaders, as a shareable visual report. Use whenever someone says 'Run my Arrows process gaps report', 'Run my gaps report', 'What's falling through the cracks?', 'What am I dropping?', 'Where is my team slipping?', asks which follow-ups they forgot or which deals are quietly dying, or wants a pipeline health check against how they say they sell."
+description: "Arrows process gaps report: finds what's falling through the cracks in your pipeline, measured against your own sales process. Part 1 is what should be happening and isn't: promised follow-ups that never went out, deals quiet 14+ days with money at stake, missing next steps, single-threaded deals, no economic buyer, stale close dates and stages, calls never logged in the CRM. Part 2 is the habits your best deals have that the rest don't. Gives $ at risk, an at-risk list with one line of why, and the 3–5 moves to make this week, with a by-rep view for leaders, as a shareable visual report. Use whenever someone says 'Run my Arrows process gaps report', 'Run my gaps report', 'What's falling through the cracks?', 'What am I dropping?', 'Where is my team slipping?', asks which follow-ups they forgot or which deals are quietly dying, or wants a pipeline health check against how they say they sell."
 ---
 
 
@@ -12,7 +12,7 @@ Finds what's falling through the cracks, measured against how this person (or th
 | Part 1: Gaps by deal | What should be getting done and isn't: at risk (red), other gaps (gold), on track (green), with one line on why | Their stages, methodology and rules (`arrows-sales-process.md`, `arrows-how-we-work.md`), or the baseline below |
 | Part 2: Habits | What they want to be doing that isn't happening, with counts | `## What I do on my best deals` and `## What slips` (`arrows-how-i-work.md`), `## Every rep, every deal` (`arrows-how-we-work.md`) |
 | This week | The 3–5 moves that close the biggest gaps | Both parts |
-| By rep (leaders) | Each rep's gaps and habits side by side, and what the top rep does that others don't | Same, per owner |
+| By rep (leaders) | Each rep's deals at risk and other gaps, ready for the 1:1 | Same, per owner |
 
 Delivered as a visual report they can share (the same page every run), with a short summary in the chat. No questions unless the scope is truly unclear.
 
@@ -104,7 +104,7 @@ Where the habits come from, in order:
 2. `## Every rep, every deal` and `## Team rules` in `arrows-how-we-work.md` (leaders and their reps).
 3. With no profile: compare up to 20 recent wins with the open deals. Habits most wins had that open deals lack (second contact by a given stage, a recap after the demo, next meeting booked on the call, a business case before pricing). Mark these "(inferred from your wins)". If there are fewer than 5 wins, use the baseline habits above.
 
-**Leaders:** for each habit, show it per rep, find the top rep (by win rate, or by how consistently they do the habits if win rates are too thin to compare) and name what they do that the rest of the team doesn't, with counts for both. Keep it factual and about the work, not the person: this report may be shared with the team.
+**Leaders:** count each habit across all of the team's deals, so the "N of M" is the team's number and the note says where it slips (which stage, which kind of deal). Keep it factual and about the work, not the person: this report may be shared with the team.
 
 Only report a habit you could actually measure. If a habit can't be checked from the connected data (for example, call quality with no recorder), say so in one line instead.
 
@@ -135,14 +135,13 @@ Use the buyer's company name for each deal ("Northwind", not "Northwind - New Bu
 | `onTrack` | `count` and `names` of deals with no gaps |
 | `promises` | Promises the seller made on calls or in email in the last 30 days that matter now, plus buyers still waiting on a reply (status "missed", promise "Reply to [what they asked]"): `deal`, `owner`, `when` ("due Oct 6", "promised Sep 9"), `promise` (under 12 words), `status` ("missed", "due", "unconfirmed" or "kept"), `detail` (where you looked). Include promises the person made on teammates' calls, marked "([Name] owes this)". |
 | `noDeal` | Buyer conversations in the last 30 days, or booked in the next 14, with no open deal: `who` (company), `note` (under 15 words), `detail` |
-| `habits` | 3–5 habits: `habit` (in their words), `done`, `total` (the "N of M"), `source` (where it comes from: "Best deals", "What slips", "Team rule", "Inferred from wins", "Baseline"), `note` (under 15 words: where it slipped), `reps` (team view: `name`, `done`, `total` per rep), `detail` |
-| `topRep` | Team view: one sentence on what the top rep does that the rest don't, with counts for both. Otherwise "". |
-| `reps` | Team view only, most value at risk first: `name` (first names, including the leader's own row), `open`, `value`, `atRiskValue`, `atRiskCount`, `gapsCount`, `promisesMissed`, `weakest` (habit and its "N of M"), `detail` (optional coaching note). Empty for a rep's own report. |
+| `habits` | 3–5 habits: `habit` (in their words), `done`, `total` (the "N of M"), `source` (where it comes from: "Best deals", "What slips", "Team rule", "Inferred from wins", "Baseline"), `note` (under 15 words: where it slipped), `detail`. In a team view, `done` and `total` count the whole team's deals |
+| `reps` | Team view only, in alphabetical order: `name` (first names, including the leader's own row), `open`, `value`, `atRiskValue`, `atRiskCount`, `gapsCount`, `detail` (optional coaching note on a specific deal). Empty for a rep's own report. |
 | `detail` | What opens under the caret: 2–4 short lines, each a dated fact with its source ("Oct 2 call: promised the integration details by Tuesday", "Checked email, the shared inbox and the CRM: nothing sent since"). Real facts only. |
 | `measuredAgainst` | Which standard: "Your sales process files" or "Your CRM stages plus the standard baseline (no sales profile yet)" |
 | `howBuilt` | Under 40 words: what you read, any sampling, and what couldn't be checked |
 
-**How the page handles size.** Every list runs full width in two even columns, so nothing ends up long on one side and short on the other. A personal report shows up to 8 at-risk deals and 8 other gaps and names the rest. The page opens with habits, then (team view) "By rep" (one line per rep; opening a rep lists that rep's at-risk deals and other gaps, taken from `atRisk` and `otherGaps` by `owner`), then the at-risk deals (a team view shows only the 6 biggest team-wide), the moves for this week, what's working, other gaps and promises. With more than 6 reps, each habit's per-rep bars sit behind its arrow. So a team of 15 adds 15 short rep lines, not a wall of deals: give every deal in `atRisk` and `otherGaps` and let the page sort it out.
+**How the page handles size.** Every list runs full width in two even columns, so nothing ends up long on one side and short on the other. A personal report shows up to 8 at-risk deals and 8 other gaps and names the rest. The page opens with habits, then (team view) "By rep" (one line per rep; opening a rep lists that rep's at-risk deals and other gaps, taken from `atRisk` and `otherGaps` by `owner`), then the at-risk deals (a team view shows only the 6 biggest team-wide), the moves for this week, what's working, other gaps and promises. So a team of 15 adds 15 short rep lines, not a wall of deals: give every deal in `atRisk` and `otherGaps` and let the page sort it out.
 
 If you can't make an artifact here, save the filled template as an HTML file they can open. Only if the tool can't show or save HTML at all, give the same sections in the same order as short Markdown (headline numbers, habits, by rep, deals at risk, moves this week, what's working, other gaps, promises), with tables for "By rep" and "At risk". If they say they'll paste it into a doc, give that Markdown version too, after the chat reply.
 
@@ -162,7 +161,7 @@ Weakest habit: [habit], [N] of [M].
 [Sources line: what was checked and what couldn't be, e.g. "Checked CRM, email, your shared inbox, calls and calendar. Chat isn't connected, so 2 promises are 'couldn't confirm'."]
 ```
 
-In a team view, add one line per rep (at-risk $ and weakest habit) after the moves. If the pipeline is genuinely clean, say so in a line: habits are where a healthy pipeline still has room.
+In a team view, add one line per rep (their deals at risk and the one to raise in the 1:1) after the moves, in alphabetical order. If the pipeline is genuinely clean, say so in a line: habits are where a healthy pipeline still has room.
 
 The first time someone runs this report (no earlier one in the conversation or project), add one line: "You'll get this same page every time, in the same order. 'How this report works' at the bottom explains each section."
 
@@ -303,9 +302,6 @@ footer a:hover{color:var(--ink)}
 .sublabel{font-size:13px;font-weight:600;padding:14px 0 2px;border-top:1px solid var(--line)}
 .habit{display:grid;grid-template-columns:1fr 110px;gap:4px 14px;align-items:center}
 .habit .bar{grid-column:1/3;display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--track)}
-.reps-mini{grid-column:1/3;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px;margin-top:4px}
-.reps-mini .rm{font-size:12px;color:var(--ink-50)}
-.reps-mini .minibar{max-width:none;margin-top:3px}
 .callout{margin-top:12px;padding:12px 14px;background:var(--green-soft);border-radius:4px;font-size:13px}
 .callout b{font-weight:600}
 .dl{list-style:none;padding-left:0!important;margin:0}
@@ -349,7 +345,6 @@ const DATA = {
   promises: [],
   noDeal: [],
   habits: [],
-  topRep: "",
   reps: [],
   onTrack: { count: 0, names: [] },
   measuredAgainst: "[First name]'s sales process files | the CRM stages plus the standard baseline]",
@@ -380,7 +375,7 @@ const D = DATA, N = D.numbers, team = list(D.reps).length > 0;
 const onTrackValue = Math.max(0, N.value - N.atRiskValue - (N.gapsValue || 0));
 
 let h = "";
-const AR = list(D.atRisk), OG = list(D.otherGaps), cap = team ? 6 : 8, manyReps = list(D.reps).length > 6;
+const AR = list(D.atRisk), OG = list(D.otherGaps), cap = team ? 6 : 8;
 const go = id => `href="#${id}" onclick="const t=document.getElementById('${id}');if(t){t.scrollIntoView({behavior:'smooth'});}return false;"`;
 const who = team ? "the team" : esc(D.name);
 const cols = items => items.length ? `<div class="cols">${items.join("")}</div>` : "";
@@ -394,19 +389,15 @@ h += `<div class="stats num">
 </div></section>`;
 
 
-h += `<section class="card" id="habits"><div class="head"><span class="chip">Habits: how often ${who} does what wins deals</span><span class="hint">The moves from the best deals, counted${manyReps ? " · open a habit for each rep" : ""}</span></div>`;
+h += `<section class="card" id="habits"><div class="head"><span class="chip">Habits: how often ${who} does what wins deals</span><span class="hint">The moves from the best deals, counted</span></div>`;
 const lvlOf = (d, t) => !t ? "" : d / t >= 0.8 ? "g" : d / t >= 0.5 ? "y" : "r";
 if (list(D.habits).length) {
   h += list(D.habits).map(x => {
     const lvl = lvlOf(x.done, x.total);
-    const bars = `<div class="reps-mini">${list(x.reps).map(r => `<div class="rm">${esc(r.name)} · ${r.done} of ${r.total}<div class="minibar"><span class="${lvlOf(r.done, r.total) || "g"}-fill" style="width:${pct(r.done, r.total)}%"></span></div></div>`).join("")}</div>`;
-    const inline = list(x.reps).length && !manyReps ? bars : "";
-    const box = list(x.reps).length && manyReps ? `<div class="detail">${bars}${x.detail ? detailBox(x.detail).replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : null;
     return item(`<span class="mark dot ${lvl}"></span>`,
-      `<div class="habit"><div><span class="title">${esc(x.habit)}</span>${x.source ? `<span class="tag n" style="margin-left:6px">${esc(x.source)}</span>` : ""}</div><div class="r-al num"><b>${x.done} of ${x.total}</b></div><div class="bar"><span class="${lvl || "g"}-fill" style="width:${pct(x.done, x.total)}%"></span></div>${inline}</div>`,
-      esc(x.note), x.detail, box);
+      `<div class="habit"><div><span class="title">${esc(x.habit)}</span>${x.source ? `<span class="tag n" style="margin-left:6px">${esc(x.source)}</span>` : ""}</div><div class="r-al num"><b>${x.done} of ${x.total}</b></div><div class="bar"><span class="${lvl || "g"}-fill" style="width:${pct(x.done, x.total)}%"></span></div></div>`,
+      esc(x.note), x.detail);
   }).join("");
-  if (D.topRep) h += `<div class="callout"><b>What the top rep does differently:</b> ${esc(D.topRep)}</div>`;
 } else h += `<div class="empty">No habits could be measured from the connected data.</div>`;
 h += `</section>`;
 if (team) {
@@ -417,9 +408,9 @@ if (team) {
     const extra = detailBox(r.detail);
     return lines.length || extra ? `<div class="detail">${lines.length ? `<ul class="dl">${lines.join("")}</ul>` : ""}${extra ? extra.replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : "";
   };
-  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep: money at risk and weakest habit</span><span class="hint">Most at risk first · open a rep for their deals</span></div>`;
-  h += list(D.reps).map(r => item(`<span class="mark dot ${r.atRiskCount ? "r" : "g"}"></span>`,
-    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.open} open · ${money(r.value)}</div></div><div>${r.atRiskCount ? `<span class="tag r">${r.atRiskCount} at risk · ${money(r.atRiskValue)}</span>` : `<span class="tag g">On track</span>`}${r.gapsCount ? `<span class="tag y">${r.gapsCount} other gaps</span>` : ""}${r.promisesMissed ? `<span class="tag r">${r.promisesMissed} promise${r.promisesMissed > 1 ? "s" : ""} missed</span>` : ""}${r.weakest ? `<div class="sub2">Weakest habit: ${esc(r.weakest)}</div>` : ""}<div class="minibar"><span class="g-fill" style="width:${pct(r.value - r.atRiskValue, r.value)}%"></span><span class="r-fill" style="width:${pct(r.atRiskValue, r.value)}%"></span></div></div></div>`,
+  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep: deals at risk</span><span class="hint">Open a rep for their deals</span></div>`;
+  h += list(D.reps).map(r => item(`<span class="mark dot"></span>`,
+    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.open} open · ${money(r.value)}</div></div><div>${r.atRiskCount ? `<span class="tag r">${r.atRiskCount} at risk · ${money(r.atRiskValue)}</span>` : `<span class="tag g">On track</span>`}${r.gapsCount ? `<span class="tag y">${r.gapsCount} other gaps</span>` : ""}<div class="minibar"><span class="g-fill" style="width:${pct(r.value - r.atRiskValue, r.value)}%"></span><span class="r-fill" style="width:${pct(r.atRiskValue, r.value)}%"></span></div></div></div>`,
     "", null, repBox(r))).join("");
   h += `</section>`;
 }

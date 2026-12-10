@@ -121,7 +121,7 @@ Then compare across the three groups:
 
 - **Summaries:** up to 150 recent call summaries across deals in scope.
 - **Searches across all transcripts** (if the call recorder supports search): pricing and budget, timing and "why now", the decision process and who signs, each competitor's name, the top objections ("too expensive", "not a priority", "we already have", "need to talk to"), security and legal, and the methodology's own words (Step 3).
-- **Full transcripts for 6–10 calls:** 3 first calls on wins and 3 on losses, 2 pricing or negotiation calls, 2 from the top rep (leaders), 1–2 from deals lost to a competitor. Full transcripts are where the discovery questions, objection handling and buyer language come from, so don't skip them for summaries. If you read fewer than 6, say why in one line (the recorder doesn't return full transcripts, the calls weren't recorded).
+- **Full transcripts for 6–10 calls:** 3 first calls on wins and 3 on losses, 2 pricing or negotiation calls, 2 from the team's biggest wins (leaders), 1–2 from deals lost to a competitor. Full transcripts are where the discovery questions, objection handling and buyer language come from, so don't skip them for summaries. If you read fewer than 6, say why in one line (the recorder doesn't return full transcripts, the calls weren't recorded).
 
 Pull out: the discovery questions asked on wins that rarely got asked on losses; how pains are described in the buyer's own words; each common objection with how often it came up and the responses that kept deals alive; how competitors are positioned; how calls end and next steps get set. Keep short quotes, and scrub them (Step 4).
 
@@ -138,7 +138,7 @@ Up to 75 threads from the deals in pass 2, plus anything that looks like a templ
 
 ### Pass 6: Leaders only, the team
 
-Per-rep win rate, cycle, deal size, time in stage, and fill rates for the methodology fields. Read 5 more wins from the top rep and 3 from each other rep (beyond pass 2). Name what the top rep does that the others don't, and whether it shows up in results. Note handoffs (SDR to AE, AE to customer success) and where deals get dropped between people.
+Team win rate, cycle, deal size, time in stage, and fill rates for the methodology fields. Read 3 more wins from each rep (beyond pass 2), so the playbook reflects how the whole team sells. Name what the best deals got that the others didn't, and whether it shows up in results. Note handoffs (SDR to AE, AE to customer success) and where deals get dropped between people.
 
 ### The playbook check (if they have one)
 

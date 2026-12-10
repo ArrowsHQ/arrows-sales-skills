@@ -97,9 +97,6 @@ footer a:hover{color:var(--ink)}
 .sublabel{font-size:13px;font-weight:600;padding:14px 0 2px;border-top:1px solid var(--line)}
 .habit{display:grid;grid-template-columns:1fr 110px;gap:4px 14px;align-items:center}
 .habit .bar{grid-column:1/3;display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--track)}
-.reps-mini{grid-column:1/3;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px;margin-top:4px}
-.reps-mini .rm{font-size:12px;color:var(--ink-50)}
-.reps-mini .minibar{max-width:none;margin-top:3px}
 .callout{margin-top:12px;padding:12px 14px;background:var(--green-soft);border-radius:4px;font-size:13px}
 .callout b{font-weight:600}
 .dl{list-style:none;padding-left:0!important;margin:0}
@@ -143,7 +140,6 @@ const DATA = {
   promises: [],
   noDeal: [],
   habits: [],
-  topRep: "",
   reps: [],
   onTrack: { count: 0, names: [] },
   measuredAgainst: "[First name]'s sales process files | the CRM stages plus the standard baseline]",
@@ -174,7 +170,7 @@ const D = DATA, N = D.numbers, team = list(D.reps).length > 0;
 const onTrackValue = Math.max(0, N.value - N.atRiskValue - (N.gapsValue || 0));
 
 let h = "";
-const AR = list(D.atRisk), OG = list(D.otherGaps), cap = team ? 6 : 8, manyReps = list(D.reps).length > 6;
+const AR = list(D.atRisk), OG = list(D.otherGaps), cap = team ? 6 : 8;
 const go = id => `href="#${id}" onclick="const t=document.getElementById('${id}');if(t){t.scrollIntoView({behavior:'smooth'});}return false;"`;
 const who = team ? "the team" : esc(D.name);
 const cols = items => items.length ? `<div class="cols">${items.join("")}</div>` : "";
@@ -188,19 +184,15 @@ h += `<div class="stats num">
 </div></section>`;
 
 
-h += `<section class="card" id="habits"><div class="head"><span class="chip">Habits: how often ${who} does what wins deals</span><span class="hint">The moves from the best deals, counted${manyReps ? " · open a habit for each rep" : ""}</span></div>`;
+h += `<section class="card" id="habits"><div class="head"><span class="chip">Habits: how often ${who} does what wins deals</span><span class="hint">The moves from the best deals, counted</span></div>`;
 const lvlOf = (d, t) => !t ? "" : d / t >= 0.8 ? "g" : d / t >= 0.5 ? "y" : "r";
 if (list(D.habits).length) {
   h += list(D.habits).map(x => {
     const lvl = lvlOf(x.done, x.total);
-    const bars = `<div class="reps-mini">${list(x.reps).map(r => `<div class="rm">${esc(r.name)} · ${r.done} of ${r.total}<div class="minibar"><span class="${lvlOf(r.done, r.total) || "g"}-fill" style="width:${pct(r.done, r.total)}%"></span></div></div>`).join("")}</div>`;
-    const inline = list(x.reps).length && !manyReps ? bars : "";
-    const box = list(x.reps).length && manyReps ? `<div class="detail">${bars}${x.detail ? detailBox(x.detail).replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : null;
     return item(`<span class="mark dot ${lvl}"></span>`,
-      `<div class="habit"><div><span class="title">${esc(x.habit)}</span>${x.source ? `<span class="tag n" style="margin-left:6px">${esc(x.source)}</span>` : ""}</div><div class="r-al num"><b>${x.done} of ${x.total}</b></div><div class="bar"><span class="${lvl || "g"}-fill" style="width:${pct(x.done, x.total)}%"></span></div>${inline}</div>`,
-      esc(x.note), x.detail, box);
+      `<div class="habit"><div><span class="title">${esc(x.habit)}</span>${x.source ? `<span class="tag n" style="margin-left:6px">${esc(x.source)}</span>` : ""}</div><div class="r-al num"><b>${x.done} of ${x.total}</b></div><div class="bar"><span class="${lvl || "g"}-fill" style="width:${pct(x.done, x.total)}%"></span></div></div>`,
+      esc(x.note), x.detail);
   }).join("");
-  if (D.topRep) h += `<div class="callout"><b>What the top rep does differently:</b> ${esc(D.topRep)}</div>`;
 } else h += `<div class="empty">No habits could be measured from the connected data.</div>`;
 h += `</section>`;
 if (team) {
@@ -211,9 +203,9 @@ if (team) {
     const extra = detailBox(r.detail);
     return lines.length || extra ? `<div class="detail">${lines.length ? `<ul class="dl">${lines.join("")}</ul>` : ""}${extra ? extra.replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : "";
   };
-  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep: money at risk and weakest habit</span><span class="hint">Most at risk first · open a rep for their deals</span></div>`;
-  h += list(D.reps).map(r => item(`<span class="mark dot ${r.atRiskCount ? "r" : "g"}"></span>`,
-    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.open} open · ${money(r.value)}</div></div><div>${r.atRiskCount ? `<span class="tag r">${r.atRiskCount} at risk · ${money(r.atRiskValue)}</span>` : `<span class="tag g">On track</span>`}${r.gapsCount ? `<span class="tag y">${r.gapsCount} other gaps</span>` : ""}${r.promisesMissed ? `<span class="tag r">${r.promisesMissed} promise${r.promisesMissed > 1 ? "s" : ""} missed</span>` : ""}${r.weakest ? `<div class="sub2">Weakest habit: ${esc(r.weakest)}</div>` : ""}<div class="minibar"><span class="g-fill" style="width:${pct(r.value - r.atRiskValue, r.value)}%"></span><span class="r-fill" style="width:${pct(r.atRiskValue, r.value)}%"></span></div></div></div>`,
+  h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep: deals at risk</span><span class="hint">Open a rep for their deals</span></div>`;
+  h += list(D.reps).map(r => item(`<span class="mark dot"></span>`,
+    `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.open} open · ${money(r.value)}</div></div><div>${r.atRiskCount ? `<span class="tag r">${r.atRiskCount} at risk · ${money(r.atRiskValue)}</span>` : `<span class="tag g">On track</span>`}${r.gapsCount ? `<span class="tag y">${r.gapsCount} other gaps</span>` : ""}<div class="minibar"><span class="g-fill" style="width:${pct(r.value - r.atRiskValue, r.value)}%"></span><span class="r-fill" style="width:${pct(r.atRiskValue, r.value)}%"></span></div></div></div>`,
     "", null, repBox(r))).join("");
   h += `</section>`;
 }

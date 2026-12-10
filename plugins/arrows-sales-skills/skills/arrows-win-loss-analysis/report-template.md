@@ -149,7 +149,6 @@ const DATA = {
   methodology: { name: "", onPaper: "", inPractice: "", recommended: false, elements: [] },
   stalled: "",
   reps: [],
-  topRep: "",
   profileCheck: [],
   openQuestions: [],
   howBuilt: "[What was read, how it was sampled, what was left out, what couldn't be measured]"
@@ -229,11 +228,9 @@ h += card("method", `Methodology${M.name ? ": " + esc(M.name) : ""}`, M.recommen
 
 if (team) {
   let rp = list(D.reps).map(r => {
-    const rr = Math.round(pct(r.won, r.closed)), lvl = r.closed < 5 ? "" : rr >= rate ? "g" : "r";
-    return item(`<span class="mark dot ${lvl}"></span>`, `<div class="rate"><div><span class="title">${esc(r.name)}</span>${r.cycle ? `<span class="who num">${esc(r.cycle)} days to win</span>` : ""}${r.closed < 5 ? " " + earlyTag : ""}</div><div class="r-al num"><b>${rr}%</b> <span class="meta">${r.won} of ${r.closed}</span></div><div class="bar"><span class="${lvl || "n"}-fill" style="width:${rr}%"></span><span class="avg" style="left:${rate}%"></span></div></div>`, esc(r.note), r.detail);
+    return item(`<span class="mark dot"></span>`, `<span class="title">${esc(r.name)}</span>${r.closed ? `<span class="who num">${r.closed} closed deals</span>` : ""}`, esc(r.note), r.detail);
   }).join("");
-  if (D.topRep) rp += `<div class="callout"><b>What the top rep does differently:</b> ${esc(D.topRep)}</div>`;
-  h += card("reps", "By rep", "Win rate and cycle on each rep's closed deals", rp);
+  h += card("reps", "By rep", "What stands out in each rep's closed deals", rp);
 }
 
 h += card("profile", "What the sales profile says, against the deals", "Where the written process and the data disagree", list(D.profileCheck).length ? `<ul class="qs">${list(D.profileCheck).map(q => `<li>${esc(q)}</li>`).join("")}</ul>` : "");

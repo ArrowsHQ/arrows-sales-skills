@@ -14,7 +14,7 @@ Answers one question from the team's own closed deals: **why do we win, and why 
 | Where and why deals die | The stage and timing where losses happen, and the real loss reasons from reading the deals compared with what the CRM says |
 | The buying group | Which roles were involved on wins and who was missing on losses |
 | Methodology | Which parts of the team's methodology (MEDDPICC, SPICED, BANT or their own) actually predict a win |
-| By rep (leaders) | Each rep's win rate and cycle, and what the top rep does that the others don't |
+| By rep (leaders) | Each rep's closed deals and what stands out in them, for coaching |
 
 This looks back at closed deals. It isn't a list of open deals to chase this week; that's the process gaps report. A few stalled open deals are read only as a comparison, to show whether today's pipeline looks like the wins or the losses.
 
@@ -94,7 +94,7 @@ Work from the pass notes and pass 1 numbers. Each finding needs counts on both s
 - **Where and why deals die.** The stage and timing where most losses happen. Then the real reason from your reads of each lost deal, compared with the reason in the CRM: give each lost deal you read one main reason, then for each reason count how many of the losses read it explains and how many times the CRM records it (or note that the CRM has no option for it). Note reasons the CRM hides under another label (for example "building it in-house" recorded as "timing") and losses with no reason.
 - **The buying group.** Which roles get involved on wins, in what order, and which were missing on losses (for example "the person who signs was on a call before pricing: 9 of 11 wins, 3 of 20 losses").
 - **Methodology.** Find the methodology on paper (CRM fields, docs, job posts, call language: MEDDIC or MEDDPICC, SPICED, BANT, Challenger, Sandler, Command of the Message, or their own) and in practice (what reps actually capture). For each element, count how often it was known by a given stage on wins vs. losses ("economic buyer known by proposal: 19 of 25 wins, 6 of 25 losses"). That shows which elements predict a win for this team. With no methodology in use, say so and measure the elements their wins already show, named in the terms of the framework that fits their motion, marked as a suggestion.
-- **By rep (leaders).** Each rep's closed deals, win rate and median cycle (a rep who has left keeps a row, marked as left, and deals closed in a bulk cleanup with no activity are noted rather than treated as normal losses), and what the top rep does that the others don't, with counts for both. If ownership changed (a rep left and their deals were reassigned), use who ran the deal (first-call attendee, the rep on the emails) rather than the current owner, and say so. Describe the work, not the person; this report may be shared with the team.
+- **By rep (leaders).** Each rep's closed deals and one note on what stands out in the work on them (a rep who has left keeps a row, marked as left, and deals closed in a bulk cleanup with no activity are noted rather than treated as normal losses). Win rate and cycle are the team's numbers and live in the sections above; this section is for coaching, deal by deal. If ownership changed (a rep left and their deals were reassigned), use who ran the deal (first-call attendee, the rep on the emails) rather than the current owner, and say so. Describe the work, not the person; this report may be shared with the team.
 - **Stalled deals now.** How many of the 10 stalled open deals are missing the moves that win, as one line ("8 of 10 stalled deals have no second buyer involved, like the losses").
 - **Three things to change this quarter.** From everything above, the 3 changes most likely to raise the win rate, ranked by evidence and how much of the pipeline they touch. Each is specific and checkable on a real deal ("No deal moves past Demo until the person who signs has been on a call: true on 9 of 11 wins, 3 of 20 losses"), never "improve discovery".
 
@@ -125,8 +125,7 @@ Keep every text field short; the page is for scanning, and `detail` holds the ev
 | `buyingGroup` | Each role: `role`, `wins`, `winsOf`, `losses`, `lossesOf` (involved on each side), `note` (when they show up on wins, what they care about) |
 | `methodology` | `name`, `onPaper`, `inPractice` (one sentence each), `recommended` (true if suggested rather than found), `elements`: `element`, `byStage`, the four counts, `note`. The page marks an element "Predicts a win" when wins have it at least 25 points more often than losses |
 | `stalled` | One line on the stalled open deals compared with wins and losses, with counts |
-| `reps` | Team view only, most closed deals first: `name` (first names, including the leader's own row), `won`, `closed`, `cycle` (median days to win), `note` (under 12 words: what stands out in their deals), `detail` |
-| `topRep` | Team view: one sentence on what the top rep does that the rest don't, with counts for both. Otherwise "" |
+| `reps` | Team view only, in alphabetical order: `name` (first names, including the leader's own row), `closed` (deals read), `note` (under 12 words: what stands out in their deals), `detail` |
 | `profileCheck` | Where the sales profile and the data disagree, one line each with counts ("Profile says we win on price; 2 of 11 wins mention price"). Empty if no profile |
 | `openQuestions` | Unresolved questions with the evidence: wins that later cancelled, segments with too few deals, data that couldn't be measured |
 | `howBuilt` | Under 40 words: what was read, how it was sampled, what was left out and what couldn't be measured |
@@ -153,7 +152,7 @@ Change this quarter:
 3. [Change]
 ```
 
-Leaders: add the top-rep line after the moves. If a source couldn't be read, say so in one line. On the first run, add: "You'll get this same page every time. 'How this report works' at the bottom explains each section."
+If a source couldn't be read, say so in one line. On the first run, add: "You'll get this same page every time. 'How this report works' at the bottom explains each section."
 
 Then at most one question, only where the answer changes the report (a conflict between the profile and the data, or a segment you can't tell apart), with the likely answer offered.
 
@@ -185,7 +184,7 @@ End with these, in this order, kept short:
 - **Both sides, always.** A move that "happens on 9 of 11 wins" means nothing until you know how often it happened on losses.
 - **Evidence over best practice.** Don't fill gaps with generic sales advice. If the data doesn't show what wins, say so; one true move beats five borrowed ones.
 - **Real reasons, not the dropdown.** The CRM's loss reason is a starting point; the deal's own calls and emails say what happened.
-- **Fair to reps.** Describe the work ("second buyer by the demo on 3 of 12 deals"), never the person, and credit what reps do well.
+- **Fair to reps.** Win rates and cycles describe the team and its segments; a rep's row is what stands out in their deals. Describe the work ("second buyer by the demo on the 3 biggest wins"), never the person, and credit what reps do well.
 - **Read only.** Never change the CRM, send anything, or create anything in a connected tool. The only thing saved is the summary file, and only when they say yes.
 - **No buyer details in anything saved.** The summary file is shared and reused for months; scrub it as above.
 
@@ -342,7 +341,6 @@ const DATA = {
   methodology: { name: "", onPaper: "", inPractice: "", recommended: false, elements: [] },
   stalled: "",
   reps: [],
-  topRep: "",
   profileCheck: [],
   openQuestions: [],
   howBuilt: "[What was read, how it was sampled, what was left out, what couldn't be measured]"
@@ -422,11 +420,9 @@ h += card("method", `Methodology${M.name ? ": " + esc(M.name) : ""}`, M.recommen
 
 if (team) {
   let rp = list(D.reps).map(r => {
-    const rr = Math.round(pct(r.won, r.closed)), lvl = r.closed < 5 ? "" : rr >= rate ? "g" : "r";
-    return item(`<span class="mark dot ${lvl}"></span>`, `<div class="rate"><div><span class="title">${esc(r.name)}</span>${r.cycle ? `<span class="who num">${esc(r.cycle)} days to win</span>` : ""}${r.closed < 5 ? " " + earlyTag : ""}</div><div class="r-al num"><b>${rr}%</b> <span class="meta">${r.won} of ${r.closed}</span></div><div class="bar"><span class="${lvl || "n"}-fill" style="width:${rr}%"></span><span class="avg" style="left:${rate}%"></span></div></div>`, esc(r.note), r.detail);
+    return item(`<span class="mark dot"></span>`, `<span class="title">${esc(r.name)}</span>${r.closed ? `<span class="who num">${r.closed} closed deals</span>` : ""}`, esc(r.note), r.detail);
   }).join("");
-  if (D.topRep) rp += `<div class="callout"><b>What the top rep does differently:</b> ${esc(D.topRep)}</div>`;
-  h += card("reps", "By rep", "Win rate and cycle on each rep's closed deals", rp);
+  h += card("reps", "By rep", "What stands out in each rep's closed deals", rp);
 }
 
 h += card("profile", "What the sales profile says, against the deals", "Where the written process and the data disagree", list(D.profileCheck).length ? `<ul class="qs">${list(D.profileCheck).map(q => `<li>${esc(q)}</li>`).join("")}</ul>` : "");

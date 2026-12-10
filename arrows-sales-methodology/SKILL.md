@@ -48,7 +48,7 @@ If they named a methodology (the `methodology` input or their message), that's t
 - **Closed deals in depth:** up to 20 recent wins and 20 recent losses, read end to end (notes, call summaries, email), to judge which elements were really known and by when. Use every closed deal for field-based counts.
 - **Calls:** up to 20 recent summaries, plus a search across transcripts (if the recorder supports it) for each element's words: budget, decision maker, sign-off, pain, impact, timeline, deadline, champion, procurement, legal, security review, competitor names. Full transcripts for at most 3, best wins first. Note the questions reps actually ask, word for word, and which elements buyers answer without being asked.
 - **Email:** up to 25 threads across the deals read in depth, for who got pulled in and when, and paper process steps (security review, legal, procurement).
-- **Leaders:** fill rates per rep for each element, and what the top rep captures that others don't.
+- **Leaders:** who owns each deal, so open deals behind can be grouped by rep for 1:1s.
 
 ### Work out the methodology
 
@@ -162,7 +162,7 @@ Lost deals that followed the methodology matter: they show where the methodology
 
 **4. Open deals behind.** Open deals missing an element their stage requires, most value first, each with the missing elements and the one question from `## Questions to ask` that would close the biggest gap.
 
-**5. By rep (leaders and both).** For each rep: elements known when required (of the total required across their open deals), deals moved ahead without what their stage needs, wins that followed the methodology of their wins, and the element they miss most. Describe the work, never the person, and note what each rep does well.
+**5. By rep (leaders and both).** For each rep: their open deals that are behind, with what each is missing, and one note on what they do well or the one question to ask next. Sections 1 to 3 give the team's numbers; this section turns them into each rep's deals to work on. Describe the work, never the person.
 
 **6. Three things to fix.** The three changes most likely to raise the win rate, from what the check found: usually the element that predicts a win and is upheld least (the lowest share known of the open deals that need it; compare the shares, not the counts), the gate skipped most, and the follow-through that drops most. Each with numbered steps (who does what, by when) and the counts behind it.
 
@@ -188,7 +188,7 @@ Fill in the report template at the end of this skill and show it as an artifact.
 | `gates` | Stage gates skipped: `stage`, `skipped`, `of` (deals that passed it), `value`, `missing` (the element most often missing), `detail` |
 | `dropped` | Found but not acted on: `what` ("Economic Buyer named → met on a call"), `done`, `of`, `note`, `detail` |
 | `behind` | Open deals behind, up to 40: `company`, `amount`, `owner`, `stage`, `missing` (element names in the methodology's order), `ask` (the question to ask), `detail` |
-| `reps` | Leaders only, else empty: `name`, `known`, `of` (elements known when required), `skipped` (gates), `wonFull`, `won`, `missesMost`, `note` (what they do well, or the one habit to build) |
+| `reps` | Leaders only, else empty, in alphabetical order: `name`, `note` (what they do well, or the one question to ask on a specific deal). The page lists each rep's deals from `behind`, matched by `owner` |
 | `openQuestions` | Anything unresolved, with the evidence |
 | `howBuilt` | Under 40 words: what was read, how it was sampled, what couldn't be measured (for example "no stage history, so gates use the current stage") |
 
@@ -241,7 +241,7 @@ Then, kept short:
 - **One question, at most.** The data answers most of it. People drop off with each extra round.
 - **Read only.** Never change the CRM, add fields, send anything or create anything in a connected tool. The only thing saved is the methodology file, through the person.
 - **No buyer details in the file.** It's shared with the team and reused for months; scrub it as above. The report can name deals, since it's about this month's pipeline.
-- **Fair to reps.** Show what's captured and what isn't, never who's bad at it, and credit the questions reps already ask well.
+- **Fair to reps.** Rates and counts describe the team and its deals; a rep's row is their deals and what to ask next. Show what's captured and what isn't, never who's bad at it, and credit the questions reps already ask well.
 
 ## Report template
 
@@ -466,11 +466,11 @@ let bh = cols(shown.map(behindRow));
 if (behind.length > shown.length) bh += `<div class="more">${behind.length - shown.length} more, grouped by rep below.</div>`;
 h += card("behind", `Open deals not following ${M} yet`, "Missing a part their stage needs, most value first, with the question to ask", bh);
 
-if (team) h += card("reps", "By rep", `How much of ${M} each rep's open deals have, with proof · open a rep for their deals`,
+if (team) h += card("reps", "By rep", `Each rep's open deals that are missing a part of ${M} · open a rep for their deals`,
   list(D.reps).map(r => {
     const mine = behind.filter(d => d.owner === r.name);
     const box = mine.length ? `<div class="detail"><ul>${mine.map(d => `<li><b>${esc(d.company)}</b> ${esc([money(d.amount), d.stage].filter(Boolean).join(" · "))}: missing ${esc(list(d.missing).join(", "))}</li>`).join("")}</ul></div>` : "";
-    return item(`<span class="mark dot ${lvl(r.known, r.of)}"></span>`, `<div class="rate"><div><span class="title">${esc(r.name)}</span><span class="who num">${r.skipped || 0} deals moved ahead without it · ${r.wonFull || 0} of ${r.won || 0} wins followed ${M}</span></div><div class="r-al num"><b>${Math.round(pct(r.known, r.of))}%</b> <span class="meta">${r.known} of ${r.of}</span></div><div class="bar"><span class="${lvl(r.known, r.of) || "n"}-fill" style="width:${pct(r.known, r.of)}%"></span></div></div>`, esc([r.missesMost ? "Misses most: " + r.missesMost : "", r.note].filter(Boolean).join(" · ")), null, box);
+    return item(`<span class="mark dot"></span>`, `<span class="title">${esc(r.name)}</span><span class="who num">${mine.length} open deal${mine.length === 1 ? "" : "s"} behind</span>`, esc(r.note), null, box);
   }).join(""));
 
 h += card("open", "Open questions", "Unresolved, with the evidence", list(D.openQuestions).length ? `<ul class="qs">${list(D.openQuestions).map(q => `<li>${esc(q)}</li>`).join("")}</ul>` : "");

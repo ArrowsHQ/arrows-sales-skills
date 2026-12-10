@@ -133,7 +133,7 @@ Never write "you" or "your" anywhere in `DATA`: use the person's first name, rep
 | `ahead` | Deals where the CRM % is above the evidence % (positive gap), biggest gap first, up to 6 (8 in a team view): the same fields as `deals`. |
 | `further` | Deals where the evidence % is at least 10 points above the CRM %, plus deals from the 30 days after the period with buyer evidence that could pull them in: the same fields as `deals`. Up to 6. |
 | `slip` | Deals whose evidence date falls after `periodEnd`, largest amount first: the same fields as `deals`, `label: "slip"`. These deals also appear in `deals`. |
-| `reps` | Team view only, one row per owner with deals in the period, biggest CRM-vs-evidence difference first: `name`, `dealCount`, `crmValue`, `objValue`, `ask` (one question for the 1:1, under 20 words, about a specific deal and the decision it needs), `detail` (optional, 1–3 lines). Opening a rep lists their deals automatically, matched by `owner`, so use the exact same owner names everywhere. Empty for a rep's own forecast. |
+| `reps` | Team view only, one row per owner with deals in the period, in alphabetical order: `name`, `dealCount`, `crmValue`, `objValue`, `ask` (one question for the 1:1, under 20 words, about a specific deal and the decision it needs), `detail` (optional, 1–3 lines). Opening a rep lists their deals automatically, matched by `owner`, so use the exact same owner names everywhere. Empty for a rep's own forecast. |
 | `howBuilt` | One or two sentences, under 60 words: what you read, where the CRM number came from, any sampling, any source that was missing, and how many deals had no amount. |
 
 **Labels on the page.** "Commit" is 75 and up, "Likely" is 60, "Possible" is 25 to 40, "Unlikely" is 10, 0 shows as "Not this period", and a deal leaving the period shows "Likely to slip". The bar in the header splits the evidence value by those labels.
@@ -435,7 +435,7 @@ if (team) {
     return lines.length || extra ? `<div class="detail">${lines.length ? `<ul class="dl">${lines.join("")}</ul>` : ""}${extra ? extra.replace('<div class="detail">', '<div class="ctx">') : ""}</div>` : "";
   };
   h += `<section class="card" id="by-rep"><div class="head"><span class="chip">By rep</span><span class="hint">Each rep's deals, CRM vs. evidence, and the question for their 1:1 · open a rep for their deals</span></div>`;
-  h += list(D.reps).map(r => item(`<span class="mark dot ${r.objValue < r.crmValue ? "y" : "g"}"></span>`,
+  h += list(D.reps).map(r => item(`<span class="mark dot"></span>`,
       `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.dealCount} deals · CRM ${money(r.crmValue)} · evidence ${money(r.objValue)}</div></div><div><span class="sub2">${esc(r.ask)}</span></div></div>`,
       "", repBox(r))).join("");
   h += `</section>`;

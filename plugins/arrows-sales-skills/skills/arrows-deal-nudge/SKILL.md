@@ -97,7 +97,7 @@ End with one offer they can accept with "yes." After a scan, if Claude can creat
 
 ## Special cases
 
-- **Leaders:** for a scan, cover the team's deals and roll up by rep (at-risk count and value, then top deals). Instead of buyer emails, give the one question to ask each rep in their next 1:1, since reps send their own nudges; draft only for deals the leader owns or asks about. Follow `arrows-how-we-work.md` `## What I want to see weekly` if present.
+- **Leaders:** for a scan, cover the team's deals and roll up by rep in alphabetical order (each rep's at-risk count and value, then their top deals). Instead of buyer emails, give the one question to ask each rep in their next 1:1, since reps send their own nudges; draft only for deals the leader owns or asks about. Follow `arrows-how-we-work.md` `## What I want to see weekly` if present.
 - **No CRM connected:** build the list from email and calendar and say it may be incomplete. Offer once: connect it (click your name at bottom left, then Settings, then Connectors) or paste a CSV export of open deals.
 - **Nothing at risk:** say so in one line with the count checked, and offer a nudge on a deal they name.
 

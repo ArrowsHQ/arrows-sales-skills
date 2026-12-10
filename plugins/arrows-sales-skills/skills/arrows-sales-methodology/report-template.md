@@ -219,11 +219,11 @@ let bh = cols(shown.map(behindRow));
 if (behind.length > shown.length) bh += `<div class="more">${behind.length - shown.length} more, grouped by rep below.</div>`;
 h += card("behind", `Open deals not following ${M} yet`, "Missing a part their stage needs, most value first, with the question to ask", bh);
 
-if (team) h += card("reps", "By rep", `How much of ${M} each rep's open deals have, with proof · open a rep for their deals`,
+if (team) h += card("reps", "By rep", `Each rep's open deals that are missing a part of ${M} · open a rep for their deals`,
   list(D.reps).map(r => {
     const mine = behind.filter(d => d.owner === r.name);
     const box = mine.length ? `<div class="detail"><ul>${mine.map(d => `<li><b>${esc(d.company)}</b> ${esc([money(d.amount), d.stage].filter(Boolean).join(" · "))}: missing ${esc(list(d.missing).join(", "))}</li>`).join("")}</ul></div>` : "";
-    return item(`<span class="mark dot ${lvl(r.known, r.of)}"></span>`, `<div class="rate"><div><span class="title">${esc(r.name)}</span><span class="who num">${r.skipped || 0} deals moved ahead without it · ${r.wonFull || 0} of ${r.won || 0} wins followed ${M}</span></div><div class="r-al num"><b>${Math.round(pct(r.known, r.of))}%</b> <span class="meta">${r.known} of ${r.of}</span></div><div class="bar"><span class="${lvl(r.known, r.of) || "n"}-fill" style="width:${pct(r.known, r.of)}%"></span></div></div>`, esc([r.missesMost ? "Misses most: " + r.missesMost : "", r.note].filter(Boolean).join(" · ")), null, box);
+    return item(`<span class="mark dot"></span>`, `<span class="title">${esc(r.name)}</span><span class="who num">${mine.length} open deal${mine.length === 1 ? "" : "s"} behind</span>`, esc(r.note), null, box);
   }).join(""));
 
 h += card("open", "Open questions", "Unresolved, with the evidence", list(D.openQuestions).length ? `<ul class="qs">${list(D.openQuestions).map(q => `<li>${esc(q)}</li>`).join("")}</ul>` : "");

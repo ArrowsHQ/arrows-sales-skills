@@ -60,7 +60,7 @@ Show it as an artifact. If you can't, save the filled template as `daily-brief.h
 | `otherMeetings` | One line for vendor, partner and internal meetings | 15 words |
 | `closeOut` | Names of deals with no activity in 60+ days, shown as one line | names only |
 | `replies` | `name`, `company`, `channel`, `ask`, `waitingDays` (number), `detail` | 5 items |
-| `team` | Leaders only, one per rep, most at risk first: `name` (exactly as in `owner`, since opening a rep lists their at-risk deals), `atRiskCount`, `closingCount` (this week), `ask` (the one thing that needs the leader), optional `detail` | ask 15 words |
+| `team` | Leaders only, one per rep, in alphabetical order: `name` (exactly as in `owner`, since opening a rep lists their at-risk deals), `atRiskCount`, `closingCount` (this week), `ask` (the one thing that needs the leader), optional `detail` | ask 15 words |
 | `openTime` | `start`, `end`, `length` for blocks of 30+ minutes | |
 | `howBuilt` | What was read, any sampling, anything that failed or isn't connected | 40 words |
 
@@ -106,7 +106,7 @@ Markdown version, only when HTML isn't possible:
 
 **At risk:** list every at-risk deal in `DATA`, worst first; the page shows the top few and summarizes the rest. Every line names the specific reason and one action.
 
-**Team (leaders only):** one line per rep, under 30 words, worst first: counts, then the single deal or decision that most needs the leader (a close this week going quiet, an approval, an exec intro, a call they're on). The full list belongs in the weekly pipeline review, not here. Keep the leader's own deals in the sections above.
+**Team (leaders only):** one line per rep, under 30 words, in alphabetical order: counts, then the single deal or decision that most needs the leader (a close this week going quiet, an approval, an exec intro, a call they're on). The full list belongs in the weekly pipeline review, not here. Keep the leader's own deals in the sections above.
 
 **Open time:** list the blocks and stop. Don't plan the time for them.
 
@@ -348,8 +348,8 @@ if (team) {
     const mine = AR.filter(d => d.owner === r.name).map(d => [d.deal, money(d.amount), d.stage].filter(Boolean).join(" · ") + ": " + (d.why || ""));
     return detailBox([...mine, ...(Array.isArray(r.detail) ? r.detail : r.detail ? [r.detail] : [])]);
   };
-  h += `<section class="card" id="team"><div class="head"><span class="chip">Team</span><span class="hint">Most at risk first · open a rep for their deals</span></div>`;
-  h += list(D.team).map(r => item(`<span class="mark dot ${r.atRiskCount ? "r" : "g"}"></span>`,
+  h += `<section class="card" id="team"><div class="head"><span class="chip">Team</span><span class="hint">Open a rep for their deals</span></div>`;
+  h += list(D.team).map(r => item(`<span class="mark dot"></span>`,
     `<div class="rep-row"><div><span class="title">${esc(r.name)}</span><div class="meta num">${r.closingCount || 0} closing this week</div></div><div><span class="sub2">${esc(r.ask)}</span>${r.atRiskCount ? `<span class="tag r">${r.atRiskCount} at risk</span>` : `<span class="tag g">On track</span>`}</div></div>`,
     "", null, repBox(r))).join("");
   h += `</section>`;
