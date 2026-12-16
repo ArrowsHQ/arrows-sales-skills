@@ -20,7 +20,7 @@ The first thing they read should make them nod: "Yes, that was our year." So it 
 | Going into next year | The open pipeline carried over, and how much of it has real buyer activity |
 | Three changes for next year | The changes most likely to matter, each with the evidence and the first steps |
 
-It's for sales leaders looking at a team. A rep who runs it gets their own year with the same sections, minus the rep view. Expect 10–20 minutes, with progress shown as it goes.
+It's for sales leaders looking at a team. A rep who runs it gets their own year with the same sections, minus the rep view. Expect 10–15 minutes, with progress shown as it goes.
 
 **Before starting.** This is a deep read, and it's only as specific as what it can see. Check which tools are connected (CRM, call recorder, email, calendar, team chat). If any of these are missing, say in one line which ones and what they would add ("No call recorder connected, so how the year felt will come from email only"), then carry on with what's there. In Claude, the deepest read comes from choosing Fable 5.2 in the model menu if the team's usage limits allow it, and Opus 5.5 works fine otherwise; say so once, in one line, only at the start.
 
