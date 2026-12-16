@@ -396,6 +396,8 @@ Below are the Sales Skills by Arrows the rep has installed (either via the MCP a
 
 **Arrows sales methodology** — puts the team's methodology into Claude (MEDDIC or MEDDPICC, BANT, SPICED, Challenger, Sandler or their own), or helps pick one: what each element means for the team, what counts as proof, which CRM field holds it, what each stage needs and the questions reps should ask, saved as arrows-methodology.md for every skill to check deals against. Then a visual check of the team against it: which wins followed it and which losses didn't, the win rate with and without it, how well each part gets done on open deals, deals moved ahead without what their stage needs, and a by-rep view for leaders. Usually run by a sales leader. Trigger: "Set up our sales methodology" or "How is my team doing against our methodology?"
 
+**Arrows year in review** — for sales leaders: looks back at the team's year and gets it ready for next year's planning: what was closed against the goal, each quarter and how the last one really landed, what the biggest wins had in common (counted against losses), where deals died and why, each rep's year through their deals (no scores), the open pipeline split by real buyer activity, and 3 changes for next year. A visual report to share; can save a short summary, arrows-year-in-review.md. Trigger: "Run my Arrows year in review."
+
 **Rules for suggesting:**
 - Only suggest when there's a genuine, specific reason to. Silence is fine.
 - One suggestion per tool run. Not a menu.
